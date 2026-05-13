@@ -1,0 +1,39 @@
+@model TanDat_12.Models.TodoItem
+
+@{
+    ViewData["Title"] = "Xoá công việc";
+}
+
+<div class="card mb-4" style="border: 2px solid #000;">
+    <div class="card-header text-center text-danger font-weight-bold" style="background-color: #bfa5d8; font-size: 24px;">
+        BÀI TẬP VẬN DỤNG 2
+    </div>
+    <div class="card-body">
+        <h5 class="card-title text-center mb-4">Xây dựng ứng dụng TodoList với các chức năng: Xem danh sách, chi tiết, thêm, sửa, xoá</h5>
+        
+        <h2 class="text-center text-danger">Xoá công việc</h2>
+        <h4 class="text-center">Bạn có chắc chắn muốn xoá công việc này không?</h4>
+        <hr style="width: 50%; margin: 20px auto; border-top: 1px solid #ccc;"/>
+
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-4">Mã công việc</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Id)</dd>
+                    <dt class="col-sm-4">Tên công việc</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Name)</dd>
+                    <dt class="col-sm-4">Trạng thái hoàn thành</dt>
+                    <dd class="col-sm-8">
+                        <input type="checkbox" checked="@Model.IsCompleted" disabled="disabled" />
+                    </dd>
+                </dl>
+                
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <input type="submit" value="Xoá" class="btn btn-danger" /> |
+                    <a asp-action="Index" class="text-primary text-decoration-underline">Quay trở lại</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

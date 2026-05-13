@@ -1,0 +1,51 @@
+@model TanDat_12.Models.TodoItem
+
+@{
+    ViewData["Title"] = "Sửa công việc";
+}
+
+<div class="card mb-4" style="border: 2px solid #000;">
+    <div class="card-header text-center text-danger font-weight-bold" style="background-color: #bfa5d8; font-size: 24px;">
+        BÀI TẬP VẬN DỤNG 2
+    </div>
+    <div class="card-body">
+        <h5 class="card-title text-center mb-4">Xây dựng ứng dụng TodoList với các chức năng: Xem danh sách, chi tiết, thêm, sửa, xoá</h5>
+        
+        <h2 class="text-center">Sửa công việc</h2>
+        <hr style="width: 50%; margin: 20px auto; border-top: 1px solid #ccc;"/>
+
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="Id" />
+                    <div class="form-group mb-3">
+                        <label asp-for="Id" class="control-label">Mã công việc</label>
+                        <input asp-for="Id" class="form-control w-50" disabled="disabled" />
+                        <span asp-validation-for="Id" class="text-danger"></span>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label asp-for="Name" class="control-label">Tên công việc</label>
+                        <input asp-for="Name" class="form-control w-50" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    <div class="form-group form-check mb-4">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="IsCompleted" /> Trạng thái hoàn thành
+                        </label>
+                    </div>
+                    <div class="form-group mb-3">
+                        <input type="submit" value="Sửa" class="btn btn-primary" />
+                    </div>
+                </form>
+                <div>
+                    <a asp-action="Index" class="text-primary text-decoration-underline">Quay trở lại</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

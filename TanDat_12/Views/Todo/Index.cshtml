@@ -1,0 +1,57 @@
+@model IEnumerable<TanDat_12.Models.TodoItem>
+
+@{
+    ViewData["Title"] = "Danh sách công việc";
+}
+
+<div class="card mb-4" style="border: 2px solid #000;">
+    <div class="card-header text-center text-danger font-weight-bold" style="background-color: #bfa5d8; font-size: 24px;">
+        BÀI TẬP VẬN DỤNG 2
+    </div>
+    <div class="card-body">
+        <h5 class="card-title text-center mb-4">Xây dựng ứng dụng TodoList với các chức năng: Xem danh sách, chi tiết, thêm, sửa, xoá</h5>
+        
+        <h2 class="text-center">DANH SÁCH CÔNG VIỆC</h2>
+        
+        <p>
+            <a asp-action="Create" class="text-primary text-decoration-underline">Tạo mới công việc</a>
+        </p>
+        
+        <table class="table table-borderless" style="border-top: 2px solid #ccc; border-bottom: 2px solid #ccc;">
+            <thead style="border-bottom: 2px solid #ccc;">
+                <tr>
+                    <th>
+                        Mã công việc
+                    </th>
+                    <th>
+                        Tên công việc
+                    </th>
+                    <th>
+                        Trạng thái hoàn thành
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+        @foreach (var item in Model) {
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Id)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Name)
+                    </td>
+                    <td>
+                        <input type="checkbox" checked="@item.IsCompleted" disabled="disabled" />
+                    </td>
+                    <td class="text-right">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="text-primary text-decoration-underline">Sửa</a> |
+                        <a asp-action="Details" asp-route-id="@item.Id" class="text-primary text-decoration-underline">Chi tiết</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="text-primary text-decoration-underline">Xoá</a>
+                    </td>
+                </tr>
+        }
+            </tbody>
+        </table>
+    </div>
+</div>
